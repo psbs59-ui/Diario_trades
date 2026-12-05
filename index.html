@@ -27,7 +27,7 @@ th:first-child,td:first-child,td.l,th.l{text-align:left}td.obs{max-width:150px;m
 .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.pr{display:flex;gap:6px;margin-bottom:6px}.pr input{min-width:0}.pr button{padding:8px 10px}button:disabled{opacity:.4;cursor:default}
 </style></head><body><main>
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
-<div><h1>Diário de Day Trade – B3</h1><div class="mu">WIN · WDO · BIT &nbsp;|&nbsp; <span id="st">carregando…</span></div></div>
+<div><h1>Diário de Day Trade – B3</h1><div class="mu">WIN · WDO · BIT &nbsp;|&nbsp; <span id="st">carregando…</span> &nbsp;|&nbsp; <span id="src">buscando dados.json…</span></div></div>
 <div class="row" style="margin:0"><button onclick="exp()">Exportar CSV (Excel)</button><button onclick="bk()">Fazer backup</button><button onclick="$('fi').click()">Restaurar backup</button><input type="file" id="fi" accept=".json,application/json" hidden onchange="pick(this)"><span id="lb" class="mu"></span></div></div>
 <div id="imp" class="card" hidden style="margin-top:14px"></div>
 
@@ -57,7 +57,8 @@ th:first-child,td:first-child,td.l,th.l{text-align:left}td.obs{max-width:150px;m
 <script>
 const $=id=>document.getElementById(id);
 const DEF={WIN:{vp:0.2,tx:0},WDO:{vp:10,tx:0},BIT:{vp:0.55,tx:0}};
-let S={trades:[],irOv:{},cfg:JSON.parse(JSON.stringify(DEF))},edit=null,delId=null,dbDoc=null,tmr=null;
+let hasLocal=false;
+let S={trades:[],irOv:{},del:[],cfg:JSON.parse(JSON.stringify(DEF))},edit=null,delId=null,dbDoc=null,tmr=null;
 const brl=n=>(n<0?'-':'')+'R$ '+Math.abs(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const num=v=>{v=String(v||'').trim().replace(/\./g,function(m,o,s){return /,/.test(s)?'':m}).replace(',','.');return v===''?null:parseFloat(v)};
 const bn=n=>(n<0?'-':'')+Math.abs(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -82,7 +83,7 @@ function salvar(){const t=read();if(err(t)){$('pv').textContent=err(t);return}de
 const i=S.trades.findIndex(x=>x.id==t.id);i>=0?S.trades[i]=t:S.trades.push(t);const d=t.dt;limpar();$('dt').value=d;save();draw()}
 function ed(id){const t=S.trades.find(x=>x.id==id);edit=id;$('dt').value=t.dt;$('at').value=t.at;$('ld').value=t.ld;const f=a=>a.map(r=>({p:String(r.p),q:String(r.q)}));P.E=f(t.E||[{p:t.en,q:t.qt}]);P.X=f(t.X||[{p:t.sa,q:t.qt}]);renderP();$('tx').value=t.tx??'';$('ob').value=t.ob||'';
 $('ft').textContent='Editando operação';$('bs').textContent='Salvar alterações';$('bc').hidden=false;prev();scrollTo({top:0,behavior:'smooth'})}
-function del(id){if(delId!==id){delId=id;draw();return}S.trades=S.trades.filter(x=>x.id!=id);delId=null;save();draw()}
+function del(id){if(delId!==id){delId=id;draw();return}S.trades=S.trades.filter(x=>x.id!=id);if(!S.del.includes(id))S.del.push(id);delId=null;save();draw()}
 function cfg(){return '<div></div>'}
 function drawCfg(){$('cf').innerHTML=['WIN','WDO','BIT'].map(a=>`<div><label>${a} – R$/ponto</label><input value="${S.cfg[a].vp}" onchange="sc('${a}','vp',this.value)"></div><div><label>${a} – taxa/contrato (R$)</label><input value="${S.cfg[a].tx}" onchange="sc('${a}','tx',this.value)"></div>`).join('')}
 function sc(a,k,v){const n=num(v);if(n!=null&&!isNaN(n)){S.cfg[a][k]=n;save();draw()}}
@@ -109,13 +110,14 @@ pager('dy',ks.length);$('dy').innerHTML=ks.slice((pg.dy-1)*ps.dy,pg.dy*ps.dy).ma
 drawCfg()}
 async function dl(name,data,mime){try{if(typeof claude!=='undefined'){const d=await claude.use('downloads');if(d){await d.save({filename:name,data});return}}}catch(e){}
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-async function bk(){const o={app:'diario-daytrade',v:1,exportado:new Date().toISOString(),trades:S.trades,cfg:S.cfg,irOv:S.irOv};await dl('diario-backup-'+stamp()+'.json',JSON.stringify(o,null,1),'application/json');try{localStorage.setItem('dt_bk',stamp())}catch(e){}lbl()}
+async function bk(){const o={app:'diario-daytrade',v:1,exportado:new Date().toISOString(),trades:S.trades,cfg:S.cfg,irOv:S.irOv,del:S.del};await dl('diario-backup-'+stamp()+'.json',JSON.stringify(o,null,1),'application/json');try{localStorage.setItem('dt_bk',stamp())}catch(e){}lbl()}
 function lbl(){let d='';try{d=localStorage.getItem('dt_bk')||''}catch(e){}$('lb').textContent=d?'Último backup: '+d.split('-').reverse().join('/'):'Sem backup ainda'}
 let pend=null;
-function pick(inp){const f=inp.files[0];inp.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||!Array.isArray(o.trades))throw 0;o.trades=o.trades.filter(t=>t&&t.id&&t.dt&&DEF[t.at]&&isFinite(t.en)&&isFinite(t.sa)&&isFinite(t.qt));pend=o;const p=$('imp');p.hidden=false;p.innerHTML=`<b>Backup encontrado:</b> ${o.trades.length} operações. Agora a página tem ${S.trades.length}.<div class="row"><button class="p" onclick="doImp('m')">Mesclar (adiciona só as que faltam)</button><button class="d" onclick="doImp('s')">Substituir tudo</button><button onclick="doImp('c')">Cancelar</button></div>`}catch(e){$('st').textContent='arquivo de backup inválido'}};r.readAsText(f)}
+const okT=a=>a.filter(t=>t&&t.id&&t.dt&&DEF[t.at]&&isFinite(t.en)&&isFinite(t.sa)&&isFinite(t.qt));
+function pick(inp){const f=inp.files[0];inp.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||!Array.isArray(o.trades))throw 0;o.trades=okT(o.trades);pend=o;const p=$('imp');p.hidden=false;p.innerHTML=`<b>Backup encontrado:</b> ${o.trades.length} operações. Agora a página tem ${S.trades.length}.<div class="row"><button class="p" onclick="doImp('m')">Mesclar (adiciona só as que faltam)</button><button class="d" onclick="doImp('s')">Substituir tudo</button><button onclick="doImp('c')">Cancelar</button></div>`}catch(e){$('st').textContent='arquivo de backup inválido'}};r.readAsText(f)}
 function doImp(m){$('imp').hidden=true;if(m=='c'||!pend){pend=null;return}
-if(m=='s'){S={trades:pend.trades,irOv:pend.irOv||{},cfg:Object.assign({},DEF,pend.cfg)}}
-else{const ids=new Set(S.trades.map(t=>t.id));pend.trades.forEach(t=>{if(!ids.has(t.id))S.trades.push(t)});S.irOv=Object.assign({},pend.irOv||{},S.irOv)}
+if(m=='s'){S={trades:pend.trades,irOv:pend.irOv||{},del:pend.del||[],cfg:Object.assign({},DEF,pend.cfg)}}
+else{const ids=new Set(S.trades.map(t=>t.id));pend.trades.forEach(t=>{if(!ids.has(t.id))S.trades.push(t)});S.irOv=Object.assign({},pend.irOv||{},S.irOv);S.del=S.del.filter(i=>!pend.trades.some(t=>t.id==i))}
 pend=null;save();draw()}
 async function exp(){const h=['Data','Ativo','Lado','Entrada média','Saída média','Contratos','Pontos','Gain','Loss','Taxas','Líquido (s/ IRRF)','IRRF do dia','Observação','Entradas','Saídas'];
 const D=dayData(''),seen={},irc=t=>{const v=seen[t.dt]?0:D[t.dt].ir;seen[t.dt]=1;return v.toFixed(2).replace('.',',')};const f=n=>String(n).replace('.',','),ps=(t,k)=>(t[k]||[{p:k=='E'?t.en:t.sa,q:t.qt}]).map(r=>r.p+'x'+r.q).join(' | ');
@@ -123,13 +125,17 @@ const lines=filt().reverse().map(t=>{const c=calc(t);return [t.dt,t.at,t.ld=='C'
 const data='\ufeff'+[h.join(';'),...lines].join('\n');
 await dl('diario-daytrade.csv',data,'text/csv;charset=utf-8')}
 ['dt','at','ld','tx'].forEach(i=>$(i).addEventListener('input',prev));
-function apply(raw){try{const o=JSON.parse(raw);if(o&&o.trades){S={trades:o.trades,irOv:o.irOv||{},cfg:Object.assign({},DEF,o.cfg)};draw()}}catch(e){}}
+function apply(raw){try{const o=JSON.parse(raw);if(o&&o.trades){S={trades:o.trades,irOv:o.irOv||{},del:o.del||[],cfg:Object.assign({},DEF,o.cfg)};draw()}}catch(e){}}
 $('dt').value=stamp();renderP();
-try{const r=localStorage.getItem('dt_j');if(r)apply(r)}catch(e){}
+try{const r=localStorage.getItem('dt_j');if(r){apply(r);hasLocal=true}}catch(e){}
 draw();lbl();$('st').textContent='salvo neste navegador';
-(async()=>{try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
-const id=await user.id();dbDoc=db.doc('data/users/'+id+'/journal');
-const s=await dbDoc.get();
-if(s.exists&&s.data().json){apply(s.data().json)}else if(S.trades.length){await dbDoc.set({json:JSON.stringify(S)})}
-$('st').textContent='salvo automaticamente ✓'}catch(e){}})();
+async function auto(){
+try{const r=await fetch('dados.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('http '+r.status);
+const o=await r.json();if(!o||!Array.isArray(o.trades))throw new Error('formato');
+const rt=okT(o.trades),gone=new Set(S.del);let add=0;
+if(!hasLocal){S={trades:rt,irOv:o.irOv||{},del:o.del||[],cfg:Object.assign({},DEF,o.cfg)};add=rt.length}
+else{const ids=new Set(S.trades.map(t=>t.id));rt.forEach(t=>{if(!ids.has(t.id)&&!gone.has(t.id)){S.trades.push(t);add++}});S.irOv=Object.assign({},o.irOv||{},S.irOv)}
+save();draw();$('src').textContent='dados.json carregado ('+rt.length+' operações, '+add+' nova'+(add==1?'':'s')+')'}
+catch(e){$('src').textContent='dados.json não encontrado — usando os dados deste navegador'}}
+auto();
 </script></body></html>
