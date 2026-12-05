@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diário de Day Trade – B3</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#6b7480;--bd:#dfe3e8;--g:#0a8f4e;--r:#d23b3b;--ac:#2456d6;--in:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11151a;--card:#1a2028;--tx:#e8ecf1;--mu:#98a2b0;--bd:#2b333d;--g:#3ecf80;--r:#ff6b6b;--ac:#6c93ff;--in:#11151a}}
+:root[data-theme="dark"]{--bg:#11151a;--card:#1a2028;--tx:#e8ecf1;--mu:#98a2b0;--bd:#2b333d;--g:#3ecf80;--r:#ff6b6b;--ac:#6c93ff;--in:#11151a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1320px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 2px}h2{font-size:14px;margin:0 0 10px}.mu{color:var(--mu);font-size:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}
+input,select{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--in);color:var(--tx);font:inherit}
+button{padding:8px 14px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff}button.d{color:var(--r)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kpi div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}.kpi b{display:block;font-size:18px}
+.sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12.5px}td{white-space:nowrap}
+th,td{padding:6px 5px;text-align:right;border-bottom:1px solid var(--bd)}th{font-size:11px;color:var(--mu);text-transform:uppercase}
+th:first-child,td:first-child,td.l,th.l{text-align:left}td.obs{max-width:150px;min-width:80px;white-space:normal;overflow-wrap:anywhere;text-align:left}td.ac,th.ac{position:sticky;right:0;background:var(--card);box-shadow:-6px 0 6px -6px rgba(0,0,0,.25)}.ac button{padding:3px 8px;font-size:12px}.pgr{justify-content:center;align-items:center}.pgr select{width:auto}.pgr button{padding:5px 10px}button:disabled{opacity:.4;cursor:default}
+.g{color:var(--g)}.r{color:var(--r)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:10px}
+.pill{font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--bd)}
+#st{font-size:12px;color:var(--mu)}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.pr{display:flex;gap:6px;margin-bottom:6px}.pr input{min-width:0}.pr button{padding:8px 10px}button:disabled{opacity:.4;cursor:default}
+</style></head><body><main>
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+<div><h1>Diário de Day Trade – B3</h1><div class="mu">WIN · WDO · BIT &nbsp;|&nbsp; <span id="st">carregando…</span></div></div>
+<div class="row" style="margin:0"><button onclick="exp()">Exportar CSV (Excel)</button><button onclick="bk()">Fazer backup</button><button onclick="$('fi').click()">Restaurar backup</button><input type="file" id="fi" accept=".json,application/json" hidden onchange="pick(this)"><span id="lb" class="mu"></span></div></div>
+<div id="imp" class="card" hidden style="margin-top:14px"></div>
+
+<div class="card" style="margin-top:14px"><h2 id="ft">Nova operação</h2>
+<div class="grid">
+<div><label>Data</label><input id="dt" type="date"></div>
+<div><label>Ativo</label><select id="at"><option>WIN</option><option>WDO</option><option>BIT</option></select></div>
+<div><label>Lado</label><select id="ld"><option value="C">Compra</option><option value="V">Venda</option></select></div>
+<div style="grid-column:1/-1"><div class="pg"><div><label>Entradas (preço × contratos)</label><div id="le"></div><button onclick="addp('E')">+ Entrada parcial</button></div><div><label>Saídas (preço × contratos)</label><div id="lx"></div><button onclick="addp('X')">+ Saída parcial</button></div></div><div class="mu" style="margin-top:6px">O total de contratos das entradas deve ser igual ao das saídas. O resultado usa o preço médio ponderado de cada lado.</div></div>
+<div><label>Taxas (R$) – vazio = automático</label><input id="tx" inputmode="decimal"></div>
+<div style="grid-column:span 2"><label>Observação</label><input id="ob" placeholder="setup, erro, emoção…"></div></div>
+<div class="row"><button class="p" onclick="salvar()" id="bs">Adicionar operação</button><button onclick="limpar()" id="bc" hidden>Cancelar edição</button><span id="pv" class="mu"></span></div></div>
+
+<div class="kpi" id="kp"></div>
+
+<div class="card"><div class="row" style="margin:0 0 10px"><div><label>Ativo (filtra só a tabela)</label><select id="fa" onchange="pg.tb=pg.dy=1;draw()"><option value="">Todos</option><option>WIN</option><option>WDO</option><option>BIT</option></select></div>
+<div><label>Mês</label><select id="fm" onchange="pg.tb=pg.dy=1;draw()"></select></div></div>
+<div class="sc"><table><thead><tr><th>Data</th><th class="l">Ativo</th><th class="l">Lado</th><th>Entrada</th><th>Saída</th><th>Qtd</th><th>Pontos</th><th>Gain (R$)</th><th>Loss (R$)</th><th>Taxas (R$)</th><th>Líq. s/ IRRF (R$)</th><th class="l">Obs.</th><th class="ac"></th></tr></thead><tbody id="tb"></tbody></table></div><div id="pgtb" class="row pgr"></div></div>
+
+<div class="card"><h2>Resumo por dia</h2><div class="sc"><table><thead><tr><th>Dia</th><th>Operações</th><th>Gain</th><th>Loss</th><th>Taxas</th><th>Base IRRF</th><th>IRRF (1%)</th><th>Líquido</th></tr></thead><tbody id="dy"></tbody></table></div><div id="pgdy" class="row pgr"></div></div>
+
+<div class="card"><h2>Configuração dos contratos</h2>
+<div class="mu" style="margin-bottom:8px">Valor do ponto (R$ por ponto, por contrato) e taxa total por contrato (corretagem + emolumentos, ida e volta). Confira com a sua corretora e a B3 – os valores iniciais são só ponto de partida. No BIT, o valor em R$ depende da cotação do dólar; ajuste quando precisar.</div>
+<div class="grid" id="cf"></div></div>
+<div class="mu">O IRRF é calculado por dia: 1% sobre (soma do resultado bruto do dia − taxas do dia), somando todos os ativos, e só quando o dia fecha positivo. Se a nota de corretagem divergir (ex.: arredondamento), digite o valor da nota no campo IRRF do dia; apague/restaure o valor automático para voltar ao cálculo.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const DEF={WIN:{vp:0.2,tx:0},WDO:{vp:10,tx:0},BIT:{vp:0.55,tx:0}};
+let S={trades:[],irOv:{},cfg:JSON.parse(JSON.stringify(DEF))},edit=null,delId=null,dbDoc=null,tmr=null;
+const brl=n=>(n<0?'-':'')+'R$ '+Math.abs(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=v=>{v=String(v||'').trim().replace(/\./g,function(m,o,s){return /,/.test(s)?'':m}).replace(',','.');return v===''?null:parseFloat(v)};
+const bn=n=>(n<0?'-':'')+Math.abs(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const r2=n=>Math.round(n*100)/100;
+function calc(t){const c=S.cfg[t.at]||DEF[t.at],pts=(t.sa-t.en)*(t.ld=='C'?1:-1),bruto=r2(pts*t.qt*c.vp),tx=t.tx!=null?t.tx:r2(c.tx*t.qt);return{pts,bruto,tx,liq:r2(bruto-tx)}}
+function stamp(){return new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function save(){try{localStorage.setItem('dt_j',JSON.stringify(S))}catch(e){}
+clearTimeout(tmr);tmr=setTimeout(async()=>{if(!dbDoc){$('st').textContent='salvo neste navegador';return}
+try{await dbDoc.set({json:JSON.stringify(S)});$('st').textContent='salvo automaticamente ✓'}catch(e){$('st').textContent='erro ao salvar online (cópia local mantida)'}},300)}
+function limpar(){edit=null;['tx','ob'].forEach(i=>$(i).value='');P={E:[{p:'',q:'1'}],X:[{p:'',q:'1'}]};renderP();$('ft').textContent='Nova operação';$('bs').textContent='Adicionar operação';$('bc').hidden=true;prev()}
+let P={E:[{p:'',q:'1'}],X:[{p:'',q:'1'}]};
+function parse(k){const o=[];let bad=false;P[k].forEach(r=>{const p=num(r.p),q=num(r.q);if(String(r.p).trim()===''&&String(r.q).trim()==='')return;if(p==null||q==null||isNaN(p)||isNaN(q)||q<=0)bad=true;else o.push({p,q})});return{o,bad}}
+function wavg(a){const q=a.reduce((s,r)=>s+r.q,0);return{q,m:a.reduce((s,r)=>s+r.p*r.q,0)/q}}
+function read(){const e=parse('E'),x=parse('X'),t={id:edit||('t'+Date.now()),dt:$('dt').value,at:$('at').value,ld:$('ld').value,E:e.o,X:x.o,bad:e.bad||x.bad,tx:num($('tx').value),ob:$('ob').value.trim()};if(e.o.length&&x.o.length){const a=wavg(e.o),b=wavg(x.o);t.en=a.m;t.sa=b.m;t.qt=a.q;t.qx=b.q}return t}
+function err(t){if(!t.dt)return'Informe a data.';if(t.bad)return'Há parcial com preço ou quantidade inválidos.';if(!t.E.length||!t.X.length)return'Informe ao menos uma entrada e uma saída.';if(Math.abs(t.qt-t.qx)>1e-9)return'Contratos de entrada ('+t.qt+') e de saída ('+t.qx+') precisam ser iguais.';return''}
+function renderP(){['E','X'].forEach(k=>{$(k=='E'?'le':'lx').innerHTML=P[k].map((r,i)=>`<div class="pr"><input inputmode="decimal" placeholder="Preço" value="${r.p}" oninput="sp('${k}',${i},'p',this.value)"><input inputmode="numeric" placeholder="Qtd" value="${r.q}" oninput="sp('${k}',${i},'q',this.value)"><button class="d" onclick="rp('${k}',${i})" ${P[k].length<2?'disabled':''}>✕</button></div>`).join('')})}
+function sp(k,i,f,v){P[k][i][f]=v;prev()}
+function addp(k){P[k].push({p:'',q:'1'});renderP()}
+function rp(k,i){P[k].splice(i,1);renderP();prev()}
+function prev(){const t=read(),e=err(t);$('pv').textContent=e?e:'Entrada média '+r2(t.en)+' · Saída média '+r2(t.sa)+' · Resultado (antes do IRRF do dia): '+brl(calc(t).liq)}
+function salvar(){const t=read();if(err(t)){$('pv').textContent=err(t);return}delete t.bad;delete t.qx;
+const i=S.trades.findIndex(x=>x.id==t.id);i>=0?S.trades[i]=t:S.trades.push(t);const d=t.dt;limpar();$('dt').value=d;save();draw()}
+function ed(id){const t=S.trades.find(x=>x.id==id);edit=id;$('dt').value=t.dt;$('at').value=t.at;$('ld').value=t.ld;const f=a=>a.map(r=>({p:String(r.p),q:String(r.q)}));P.E=f(t.E||[{p:t.en,q:t.qt}]);P.X=f(t.X||[{p:t.sa,q:t.qt}]);renderP();$('tx').value=t.tx??'';$('ob').value=t.ob||'';
+$('ft').textContent='Editando operação';$('bs').textContent='Salvar alterações';$('bc').hidden=false;prev();scrollTo({top:0,behavior:'smooth'})}
+function del(id){if(delId!==id){delId=id;draw();return}S.trades=S.trades.filter(x=>x.id!=id);delId=null;save();draw()}
+function cfg(){return '<div></div>'}
+function drawCfg(){$('cf').innerHTML=['WIN','WDO','BIT'].map(a=>`<div><label>${a} – R$/ponto</label><input value="${S.cfg[a].vp}" onchange="sc('${a}','vp',this.value)"></div><div><label>${a} – taxa/contrato (R$)</label><input value="${S.cfg[a].tx}" onchange="sc('${a}','tx',this.value)"></div>`).join('')}
+function sc(a,k,v){const n=num(v);if(n!=null&&!isNaN(n)){S.cfg[a][k]=n;save();draw()}}
+function filt(){const a=$('fa').value,m=$('fm').value;return S.trades.filter(t=>(!a||t.at==a)&&(!m||t.dt.startsWith(m))).sort((x,y)=>y.dt.localeCompare(x.dt)||y.id.localeCompare(x.id))}
+let pg={tb:1,dy:1},ps={tb:20,dy:15};
+function pager(k,total){const el=$('pg'+k),n=Math.max(1,Math.ceil(total/ps[k]));pg[k]=Math.min(Math.max(1,pg[k]),n);
+if(total<=10){el.innerHTML='';return}const p=pg[k],b=(l,v,d)=>`<button ${d?'disabled':''} onclick="gp('${k}',${v})">${l}</button>`;
+el.innerHTML=b('«',1,p==1)+b('‹',p-1,p==1)+`<span class="mu">Página ${p} de ${n} · ${total} registros</span>`+b('›',p+1,p==n)+b('»',n,p==n)+`<select onchange="gs('${k}',this.value)">${[10,20,50,100].map(v=>`<option value="${v}" ${v==ps[k]?'selected':''}>${v} por página</option>`).join('')}</select>`}
+function gp(k,v){pg[k]=v;draw()}
+function gs(k,v){ps[k]=+v;pg[k]=1;draw()}
+function pc(t,k){const a=t[k],v=r2(k=='E'?t.en:t.sa);return a&&a.length>1?`<span class="pill" title="${a.map(r=>r.p+' × '+r.q).join(' | ')}">${a.length}×</span> ${v}`:v}
+function dayData(m){const D={};S.trades.filter(t=>!m||t.dt.startsWith(m)).forEach(t=>{const c=calc(t),d=D[t.dt]=D[t.dt]||{n:0,g:0,l:0,tx:0};d.n++;c.bruto>0?d.g+=c.bruto:d.l+=c.bruto;d.tx+=c.tx});
+Object.keys(D).forEach(k=>{const d=D[k];d.base=r2(d.g+d.l-d.tx);const cents=Math.round(d.base*100);d.auto=cents>0?Math.round(cents/100)/100:0;const o=S.irOv[k];d.ov=o!=null;d.ir=d.ov?o:d.auto;d.liq=r2(d.base-d.ir)});return D}
+function setIr(k,v){const n=num(v),a=dayData('')[k].auto;if(n==null||isNaN(n)||Math.abs(n-a)<0.005)delete S.irOv[k];else S.irOv[k]=r2(n);save();draw()}
+function draw(){
+const ms=[...new Set(S.trades.map(t=>t.dt.slice(0,7)))].sort().reverse(),cur=$('fm').value;
+$('fm').innerHTML='<option value="">Todos</option>'+ms.map(m=>`<option ${m==cur?'selected':''} value="${m}">${m.slice(5)}/${m.slice(0,4)}</option>`).join('');
+const m=$('fm').value,D=dayData(m),ks=Object.keys(D).sort().reverse(),cl=n=>n>0?'g':n<0?'r':'';
+let gain=0,loss=0,tx=0,ir=0,n=0;ks.forEach(k=>{const d=D[k];gain+=d.g;loss+=d.l;tx+=d.tx;ir+=d.ir;n+=d.n});
+const M=S.trades.filter(t=>!m||t.dt.startsWith(m)),w=M.filter(t=>calc(t).liq>0).length,liq=r2(gain+loss-tx-ir);
+$('kp').innerHTML=[['Líquido (após IRRF)',brl(liq),cl(liq)],['Gain total',brl(gain),'g'],['Loss total',brl(loss),'r'],['Taxas',brl(tx),''],['IRRF',brl(ir),''],['Operações',n,''],['Taxa de acerto',n?Math.round(w/n*100)+'%':'–',''],['Fator de lucro',loss?(gain/-loss).toFixed(2):'–','']].map(k=>`<div><span class="mu">${k[0]}</span><b class="${k[2]}">${k[1]}</b></div>`).join('');
+const FL=filt();pager('tb',FL.length);$('tb').innerHTML=FL.slice((pg.tb-1)*ps.tb,pg.tb*ps.tb).map(t=>{const c=calc(t);return `<tr><td>${t.dt.split('-').reverse().join('/')}</td><td class="l">${t.at}</td><td class="l"><span class="pill">${t.ld=='C'?'Compra':'Venda'}</span></td><td>${pc(t,'E')}</td><td>${pc(t,'X')}</td><td>${t.qt}</td><td class="${cl(c.pts)}">${r2(c.pts)}</td><td class="g">${c.bruto>0?bn(c.bruto):''}</td><td class="r">${c.bruto<0?bn(c.bruto):''}</td><td>${bn(c.tx)}</td><td class="${cl(c.liq)}"><b>${bn(c.liq)}</b></td><td class="obs" title="${(t.ob||'').replace(/"/g,'&quot;')}">${(t.ob||'').replace(/</g,'&lt;')}</td><td class="ac"><button onclick="ed('${t.id}')">Editar</button> <button class="d" onclick="del('${t.id}')">${delId==t.id?'Confirmar?':'Excluir'}</button></td></tr>`}).join('')||'<tr><td colspan="13" class="mu" style="text-align:center;padding:20px">Nenhuma operação ainda.</td></tr>';
+pager('dy',ks.length);$('dy').innerHTML=ks.slice((pg.dy-1)*ps.dy,pg.dy*ps.dy).map(k=>{const d=D[k];return `<tr><td>${k.split('-').reverse().join('/')}</td><td>${d.n}</td><td class="g">${brl(d.g)}</td><td class="r">${brl(d.l)}</td><td>${brl(d.tx)}</td><td class="${cl(d.base)}">${brl(d.base)}</td><td><input style="width:90px;text-align:right${d.ov?';border-color:var(--ac)':''}" title="${d.ov?'Valor digitado (nota). Apague para voltar ao automático.':'Automático: 1% da base'}" value="${d.ir.toFixed(2).replace('.',',')}" onchange="setIr('${k}',this.value)"></td><td class="${cl(d.liq)}"><b>${brl(d.liq)}</b></td></tr>`}).join('');
+drawCfg()}
+async function dl(name,data,mime){try{if(typeof claude!=='undefined'){const d=await claude.use('downloads');if(d){await d.save({filename:name,data});return}}}catch(e){}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function bk(){const o={app:'diario-daytrade',v:1,exportado:new Date().toISOString(),trades:S.trades,cfg:S.cfg,irOv:S.irOv};await dl('diario-backup-'+stamp()+'.json',JSON.stringify(o,null,1),'application/json');try{localStorage.setItem('dt_bk',stamp())}catch(e){}lbl()}
+function lbl(){let d='';try{d=localStorage.getItem('dt_bk')||''}catch(e){}$('lb').textContent=d?'Último backup: '+d.split('-').reverse().join('/'):'Sem backup ainda'}
+let pend=null;
+function pick(inp){const f=inp.files[0];inp.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||!Array.isArray(o.trades))throw 0;o.trades=o.trades.filter(t=>t&&t.id&&t.dt&&DEF[t.at]&&isFinite(t.en)&&isFinite(t.sa)&&isFinite(t.qt));pend=o;const p=$('imp');p.hidden=false;p.innerHTML=`<b>Backup encontrado:</b> ${o.trades.length} operações. Agora a página tem ${S.trades.length}.<div class="row"><button class="p" onclick="doImp('m')">Mesclar (adiciona só as que faltam)</button><button class="d" onclick="doImp('s')">Substituir tudo</button><button onclick="doImp('c')">Cancelar</button></div>`}catch(e){$('st').textContent='arquivo de backup inválido'}};r.readAsText(f)}
+function doImp(m){$('imp').hidden=true;if(m=='c'||!pend){pend=null;return}
+if(m=='s'){S={trades:pend.trades,irOv:pend.irOv||{},cfg:Object.assign({},DEF,pend.cfg)}}
+else{const ids=new Set(S.trades.map(t=>t.id));pend.trades.forEach(t=>{if(!ids.has(t.id))S.trades.push(t)});S.irOv=Object.assign({},pend.irOv||{},S.irOv)}
+pend=null;save();draw()}
+async function exp(){const h=['Data','Ativo','Lado','Entrada média','Saída média','Contratos','Pontos','Gain','Loss','Taxas','Líquido (s/ IRRF)','IRRF do dia','Observação','Entradas','Saídas'];
+const D=dayData(''),seen={},irc=t=>{const v=seen[t.dt]?0:D[t.dt].ir;seen[t.dt]=1;return v.toFixed(2).replace('.',',')};const f=n=>String(n).replace('.',','),ps=(t,k)=>(t[k]||[{p:k=='E'?t.en:t.sa,q:t.qt}]).map(r=>r.p+'x'+r.q).join(' | ');
+const lines=filt().reverse().map(t=>{const c=calc(t);return [t.dt,t.at,t.ld=='C'?'Compra':'Venda',f(r2(t.en)),f(r2(t.sa)),t.qt,f(r2(c.pts)),f(c.bruto>0?c.bruto:0),f(c.bruto<0?c.bruto:0),f(c.tx),f(c.liq),irc(t),'"'+(t.ob||'').replace(/"/g,'""')+'"',ps(t,'E'),ps(t,'X')].join(';')});
+const data='\ufeff'+[h.join(';'),...lines].join('\n');
+await dl('diario-daytrade.csv',data,'text/csv;charset=utf-8')}
+['dt','at','ld','tx'].forEach(i=>$(i).addEventListener('input',prev));
+function apply(raw){try{const o=JSON.parse(raw);if(o&&o.trades){S={trades:o.trades,irOv:o.irOv||{},cfg:Object.assign({},DEF,o.cfg)};draw()}}catch(e){}}
+$('dt').value=stamp();renderP();
+try{const r=localStorage.getItem('dt_j');if(r)apply(r)}catch(e){}
+draw();lbl();$('st').textContent='salvo neste navegador';
+(async()=>{try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+const id=await user.id();dbDoc=db.doc('data/users/'+id+'/journal');
+const s=await dbDoc.get();
+if(s.exists&&s.data().json){apply(s.data().json)}else if(S.trades.length){await dbDoc.set({json:JSON.stringify(S)})}
+$('st').textContent='salvo automaticamente ✓'}catch(e){}})();
+</script></body></html>
