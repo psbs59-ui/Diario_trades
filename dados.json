@@ -1,7 +1,7 @@
 {
  "app": "diario-daytrade",
  "v": 1,
- "exportado": "2026-12-14T19:27:56.069Z",
+ "exportado": "2026-12-18T15:36:47.278Z",
  "trades": [
   {
    "id": "t1792603831083",
@@ -3318,6 +3318,7 @@
    "dt": "2026-12-02",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 175140,
@@ -3343,7 +3344,7 @@
     }
    ],
    "tx": null,
-   "ob": "Retração 61,8 % do dia, na linha d'agua, a favor da tendencia.",
+   "ob": "#618 Retração 61,8 % do dia, na linha d'agua, a favor da tendencia.",
    "en": 174988.33333333334,
    "sa": 174890,
    "qt": 3
@@ -3376,6 +3377,7 @@
    "dt": "2026-12-02",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 174770,
@@ -3408,8 +3410,8 @@
      "q": 1
     }
    ],
-   "tx": null,
-   "ob": "Foi na retração 61,8%, triangulou no horario de almoço, entrada foi no rompimento do triangulo, alvo na retração da perna de alta.",
+   "tx": 7,
+   "ob": "#618 Foi na retração 61,8%, triangulou no horario de almoço, entrada foi no rompimento do triangulo, alvo na retração da perna de alta.",
    "en": 174293.57142857142,
    "sa": 174180,
    "qt": 7
@@ -3419,6 +3421,7 @@
    "dt": "2026-12-03",
    "at": "WIN",
    "ld": "C",
+   "hr": "",
    "E": [
     {
      "p": 172345,
@@ -3432,7 +3435,7 @@
     }
    ],
    "tx": null,
-   "ob": "retração 61,8% do dia, horario noticia, 10:30. Preço em cima de uma retração 61,8% do diário. Andou até 173035, voltou.",
+   "ob": "#618 retração 61,8% do dia, horario noticia, 10:30. Preço em cima de uma retração 61,8% do diário. Andou até 173035, voltou.",
    "en": 172345,
    "sa": 172455,
    "qt": 1
@@ -3442,6 +3445,7 @@
    "dt": "2026-12-03",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 172740,
@@ -3455,7 +3459,7 @@
     }
    ],
    "tx": null,
-   "ob": "retração em tempo menor, esperando um retorno ao suporte da retração. Começou embaçar, saí.",
+   "ob": "#618 retração em tempo menor, esperando um retorno ao suporte da retração. Começou embaçar, saí.",
    "en": 172740,
    "sa": 172810,
    "qt": 1
@@ -3515,6 +3519,7 @@
    "dt": "2026-12-03",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 173710,
@@ -3532,7 +3537,7 @@
     }
    ],
    "tx": null,
-   "ob": "retração 61,8, linha d'agua, abertura NY.",
+   "ob": "#618 retração 61,8, linha d'agua, abertura NY.",
    "en": 173710,
    "sa": 173517.5,
    "qt": 2
@@ -3790,6 +3795,7 @@
    "dt": "2026-12-04",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 172550,
@@ -3851,7 +3857,7 @@
     }
    ],
    "tx": null,
-   "ob": "Retração 61,8 topo dia ant ao fundo dia atual, entradas parciais conforme micro-pivos  1 min.",
+   "ob": "#618 Retração 61,8 topo dia ant ao fundo dia atual, entradas parciais conforme micro-pivos  1 min.",
    "en": 171934.44444444444,
    "sa": 171576.66666666666,
    "qt": 9
@@ -3884,6 +3890,7 @@
    "dt": "2026-12-04",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 171965,
@@ -3901,7 +3908,7 @@
     }
    ],
    "tx": 6.5,
-   "ob": "Retraiu pouco + de 61,8, fez topos e fundos descendentes, merc. lateral, 6ªf, prox linha d'água. Vendi a favor tendencia, entendendo que voltaria para prox da região de 0x0 do dia.",
+   "ob": "#618 Retraiu pouco + de 61,8, fez topos e fundos descendentes, merc. lateral, 6ªf, prox linha d'água. Vendi a favor tendencia, entendendo que voltaria para prox da região de 0x0 do dia.",
    "en": 171965,
    "sa": 171792.5,
    "qt": 2
@@ -3911,6 +3918,7 @@
    "dt": "2026-12-07",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 171675,
@@ -3928,7 +3936,7 @@
     }
    ],
    "tx": null,
-   "ob": "retração 61,8 da max dia ant ao fundo do dia atual.",
+   "ob": "#618 retração 61,8 da max dia ant ao fundo do dia atual.",
    "en": 171675,
    "sa": 171225,
    "qt": 2
@@ -3938,6 +3946,7 @@
    "dt": "2026-12-07",
    "at": "WIN",
    "ld": "C",
+   "hr": "",
    "E": [
     {
      "p": 170735,
@@ -3955,7 +3964,7 @@
     }
    ],
    "tx": null,
-   "ob": "retração 61,8 do dia.",
+   "ob": "#618 retração 61,8 do dia.",
    "en": 170735,
    "sa": 170817.5,
    "qt": 2
@@ -3965,6 +3974,7 @@
    "dt": "2026-12-07",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 171740,
@@ -3986,7 +3996,7 @@
     }
    ],
    "tx": null,
-   "ob": "Voltou na msm retração 61,8 topo dia ant ao fundo dia atual",
+   "ob": "#volta618 Voltou na msm retração 61,8 topo dia ant ao fundo dia atual.",
    "en": 171762.5,
    "sa": 172070,
    "qt": 2
@@ -4019,6 +4029,7 @@
    "dt": "2026-12-07",
    "at": "WIN",
    "ld": "C",
+   "hr": "",
    "E": [
     {
      "p": 172070,
@@ -4036,7 +4047,7 @@
     }
    ],
    "tx": null,
-   "ob": "tringulo 1 min, prox max, prox abertura NY",
+   "ob": "#triangulo 1 min, prox max, prox abertura NY",
    "en": 172070,
    "sa": 172095,
    "qt": 2
@@ -4046,6 +4057,7 @@
    "dt": "2026-12-07",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 171915,
@@ -4071,7 +4083,7 @@
     }
    ],
    "tx": null,
-   "ob": "pivo 1 min, depois de uma shooting star 15min, após abertura NY.",
+   "ob": "#pivo 1 min, depois de uma shooting star 15min, após abertura NY.",
    "en": 171832.5,
    "sa": 171641.25,
    "qt": 4
@@ -4081,6 +4093,7 @@
    "dt": "2026-12-07",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 172030,
@@ -4094,7 +4107,7 @@
     }
    ],
    "tx": null,
-   "ob": "retração 61,8, horario de noticia.",
+   "ob": "#618 retração 61,8, horario de noticia.",
    "en": 172030,
    "sa": 171700,
    "qt": 1
@@ -4104,6 +4117,7 @@
    "dt": "2026-12-07",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 171650,
@@ -4117,7 +4131,7 @@
     }
    ],
    "tx": null,
-   "ob": "foi na reg de 61,8, começou ceder, fez teste de topo 1min, entrei no pivô.",
+   "ob": "#pivo foi na reg de 61,8, começou ceder, fez teste de topo 1min, entrei no pivô.",
    "en": 171650,
    "sa": 171325,
    "qt": 1
@@ -4127,6 +4141,7 @@
    "dt": "2026-12-07",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 170540,
@@ -4148,7 +4163,7 @@
     }
    ],
    "tx": null,
-   "ob": "Continuidade tendencia prox mínima do dia, depois de notícia.",
+   "ob": "#noticia Continuidade tendencia prox mínima do dia, depois de notícia.",
    "en": 170540,
    "sa": 170156.66666666666,
    "qt": 3
@@ -4189,6 +4204,7 @@
    "dt": "2026-12-08",
    "at": "WIN",
    "ld": "C",
+   "hr": "",
    "E": [
     {
      "p": 167575,
@@ -4214,7 +4230,7 @@
     }
    ],
    "tx": null,
-   "ob": "Retração 61,8",
+   "ob": "#618 Retração 61,8",
    "en": 167748.33333333334,
    "sa": 167386.66666666666,
    "qt": 3
@@ -4224,6 +4240,7 @@
    "dt": "2026-12-08",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 167735,
@@ -4245,7 +4262,7 @@
     }
    ],
    "tx": null,
-   "ob": "Shooting star 5 min em resistencia.",
+   "ob": "#Shooting star 5 min em resistencia.",
    "en": 167865,
    "sa": 168057.5,
    "qt": 6
@@ -4332,6 +4349,7 @@
    "dt": "2026-12-09",
    "at": "WIN",
    "ld": "C",
+   "hr": "",
    "E": [
     {
      "p": 168545,
@@ -4345,7 +4363,7 @@
     }
    ],
    "tx": null,
-   "ob": "retração 61,8, 1min em perna de continuidade.",
+   "ob": "#618 retração 61,8, 1min em perna de continuidade.",
    "en": 168545,
    "sa": 168385,
    "qt": 1
@@ -4355,6 +4373,7 @@
    "dt": "2026-12-09",
    "at": "WIN",
    "ld": "C",
+   "hr": "",
    "E": [
     {
      "p": 168275,
@@ -4388,7 +4407,7 @@
     }
    ],
    "tx": null,
-   "ob": "retração 61,8, segundo fundo do dia ao topo, media 5min, abertura NY",
+   "ob": "#618 retração 61,8, segundo fundo do dia ao topo, media 5min, abertura NY",
    "en": 168591.25,
    "sa": 169173.75,
    "qt": 4
@@ -4398,6 +4417,7 @@
    "dt": "2026-12-09",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 167610,
@@ -4427,7 +4447,7 @@
     }
    ],
    "tx": 4,
-   "ob": "depois de noticia perto das minimas, vendi + na retração 61,8, expectativa de buscar minimas após Tx FED.",
+   "ob": "#noticia depois de noticia perto das minimas, vendi + na retração 61,8, expectativa de buscar minimas após Tx FED.",
    "en": 167815,
    "sa": 168286.66666666666,
    "qt": 3
@@ -4510,6 +4530,7 @@
    "dt": "2026-12-10",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 166350,
@@ -4555,7 +4576,7 @@
     }
    ],
    "tx": 6,
-   "ob": "Tendencia baixa, abertura NY, foi na media 5min, triangulou em 1 min, entrada romp e entrada parc. pivo perto min do dia.",
+   "ob": "#triangulo Tendencia baixa, abertura NY, foi na media 5min, triangulou em 1 min, entrada romp e entrada parc. pivo perto min do dia.",
    "en": 166091.25,
    "sa": 165891.25,
    "qt": 8
@@ -4565,6 +4586,7 @@
    "dt": "2026-12-11",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 166870,
@@ -4586,7 +4608,7 @@
     }
    ],
    "tx": null,
-   "ob": "retração 61,8 fundo ao topo do dia anterior.",
+   "ob": "#618 retração 61,8 fundo ao topo do dia anterior.",
    "en": 166786.66666666666,
    "sa": 167052.5,
    "qt": 6
@@ -4596,6 +4618,7 @@
    "dt": "2026-12-11",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 166860,
@@ -4609,7 +4632,7 @@
     }
    ],
    "tx": null,
-   "ob": "mudança comportamento no topo, prx retração 61,8.",
+   "ob": "#mud_comp mudança comportamento no topo, prx retração 61,8.",
    "en": 166860,
    "sa": 166950,
    "qt": 2
@@ -4619,6 +4642,7 @@
    "dt": "2026-12-11",
    "at": "WIN",
    "ld": "C",
+   "hr": "",
    "E": [
     {
      "p": 167000,
@@ -4644,7 +4668,7 @@
     }
    ],
    "tx": null,
-   "ob": "trinagulo/flamula no topo 5 min, buscando média 21 em 60 min.",
+   "ob": "#triangulo/flamula no topo 5 min, buscando média 21 em 60 min.",
    "en": 167086,
    "sa": 166953,
    "qt": 5
@@ -4654,6 +4678,7 @@
    "dt": "2026-12-11",
    "at": "WIN",
    "ld": "C",
+   "hr": "",
    "E": [
     {
      "p": 166570,
@@ -4671,7 +4696,7 @@
     }
    ],
    "tx": null,
-   "ob": "retração 61,8 do dia.",
+   "ob": "#618 retração 61,8 do dia.",
    "en": 166570,
    "sa": 166627.5,
    "qt": 2
@@ -4681,6 +4706,7 @@
    "dt": "2026-12-11",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 166545,
@@ -4702,7 +4728,7 @@
     }
    ],
    "tx": null,
-   "ob": "retração 61,8, perna de baixa depois de perder a retração 61,8 do dia e violar a minima do dia.",
+   "ob": "#618 retração 61,8, perna de baixa depois de perder a retração 61,8 do dia e violar a minima do dia.",
    "en": 166545,
    "sa": 166193.75,
    "qt": 4
@@ -4712,6 +4738,7 @@
    "dt": "2026-12-11",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 166075,
@@ -4725,7 +4752,7 @@
     }
    ],
    "tx": null,
-   "ob": "media 1min, triangulou, prx minimas e fech gap",
+   "ob": "#triangulo media 1min, triangulou, prx minimas e fech gap",
    "en": 166075,
    "sa": 166295,
    "qt": 2
@@ -4735,6 +4762,7 @@
    "dt": "2026-12-11",
    "at": "WIN",
    "ld": "C",
+   "hr": "",
    "E": [
     {
      "p": 166575,
@@ -4748,7 +4776,7 @@
     }
    ],
    "tx": null,
-   "ob": "pivo buscando retração 61,8",
+   "ob": "#pivo buscando retração 61,8",
    "en": 166575,
    "sa": 166280,
    "qt": 4
@@ -4758,6 +4786,7 @@
    "dt": "2026-12-11",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 166330,
@@ -4771,7 +4800,7 @@
     }
    ],
    "tx": null,
-   "ob": "pivo 1min",
+   "ob": "#pivo pivo 1min",
    "en": 166330,
    "sa": 166590,
    "qt": 4
@@ -4828,6 +4857,7 @@
    "dt": "2026-12-11",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 165705,
@@ -4845,7 +4875,7 @@
     }
    ],
    "tx": null,
-   "ob": "retração 61,8, perna baixa 1min.",
+   "ob": "#618 retração 61,8, perna baixa 1min.",
    "en": 165705,
    "sa": 165622.5,
    "qt": 4
@@ -4855,6 +4885,7 @@
    "dt": "2026-12-11",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 166240,
@@ -4887,8 +4918,8 @@
      "q": 1
     }
    ],
-   "tx": null,
-   "ob": "retração 61,8, segundo topo ao fundo do dia.",
+   "tx": 23,
+   "ob": "#618 retração 61,8, segundo topo ao fundo do dia.",
    "en": 166223,
    "sa": 165946,
    "qt": 5
@@ -4898,6 +4929,7 @@
    "dt": "2026-12-14",
    "at": "WIN",
    "ld": "C",
+   "hr": "",
    "E": [
     {
      "p": 164885,
@@ -4911,7 +4943,7 @@
     }
    ],
    "tx": null,
-   "ob": "Retração 61,8 em suporte 60 min.",
+   "ob": "#618 Retração 61,8 em suporte 60 min.",
    "en": 164885,
    "sa": 164810,
    "qt": 1
@@ -4921,6 +4953,7 @@
    "dt": "2026-12-14",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 164960,
@@ -4934,7 +4967,7 @@
     }
    ],
    "tx": null,
-   "ob": "retração 61,8, continuação da tendencia, busca um fundo mensal.",
+   "ob": "#618 retração 61,8, continuação da tendencia, busca um fundo mensal.",
    "en": 164960,
    "sa": 164875,
    "qt": 1
@@ -4944,6 +4977,7 @@
    "dt": "2026-12-14",
    "at": "WIN",
    "ld": "C",
+   "hr": "",
    "E": [
     {
      "p": 164005,
@@ -4961,7 +4995,7 @@
     }
    ],
    "tx": null,
-   "ob": "retração 61,8 de uma perna de correção, região de suporte diário.",
+   "ob": "#618 retração 61,8 de uma perna de correção, região de suporte diário.",
    "en": 164005,
    "sa": 164237.5,
    "qt": 2
@@ -4971,6 +5005,7 @@
    "dt": "2026-12-14",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 164105,
@@ -5024,7 +5059,7 @@
     }
    ],
    "tx": null,
-   "ob": "Primeira ent foi pivozinho em 1min, as demais na região de 61,8 do dia (do top ao fundo).",
+   "ob": "#618 Primeira ent foi pivozinho em 1min, as demais na região de 61,8 do dia (do top ao fundo).",
    "en": 164418.18181818182,
    "sa": 164425.45454545456,
    "qt": 11
@@ -5034,6 +5069,7 @@
    "dt": "2026-12-14",
    "at": "WIN",
    "ld": "V",
+   "hr": "",
    "E": [
     {
      "p": 163835,
@@ -5054,11 +5090,234 @@
      "q": 1
     }
    ],
-   "tx": null,
-   "ob": "pivô prox minimas",
+   "tx": 9.5,
+   "ob": "#pivo pivô prox minimas",
    "en": 163835,
    "sa": 163760,
    "qt": 4
+  },
+  {
+   "id": "t1797364723435",
+   "dt": "2026-12-15",
+   "at": "WIN",
+   "ld": "V",
+   "hr": "",
+   "E": [
+    {
+     "p": 163645,
+     "q": 2
+    },
+    {
+     "p": 163860,
+     "q": 1
+    },
+    {
+     "p": 163935,
+     "q": 1
+    },
+    {
+     "p": 164045,
+     "q": 1
+    },
+    {
+     "p": 164245,
+     "q": 2
+    },
+    {
+     "p": 164235,
+     "q": 1
+    }
+   ],
+   "X": [
+    {
+     "p": 164420,
+     "q": 3
+    },
+    {
+     "p": 164035,
+     "q": 1
+    },
+    {
+     "p": 163975,
+     "q": 3
+    },
+    {
+     "p": 163970,
+     "q": 1
+    }
+   ],
+   "tx": null,
+   "ob": "#618 retração 61,8 perna baixa e entrada parcial retr 61,8 do dia. Abert NY.",
+   "en": 163981.875,
+   "sa": 164148.75,
+   "qt": 8
+  },
+  {
+   "id": "t1797364774331",
+   "dt": "2026-12-15",
+   "at": "WIN",
+   "ld": "V",
+   "hr": "",
+   "E": [
+    {
+     "p": 163255,
+     "q": 1
+    }
+   ],
+   "X": [
+    {
+     "p": 163345,
+     "q": 1
+    }
+   ],
+   "tx": 4.5,
+   "ob": "#618 retr 61,8, perna de baixa em 1min.",
+   "en": 163255,
+   "sa": 163345,
+   "qt": 1
+  },
+  {
+   "id": "t1797434914625",
+   "dt": "2026-12-16",
+   "at": "WIN",
+   "ld": "V",
+   "E": [
+    {
+     "p": 162930,
+     "q": 2
+    },
+    {
+     "p": 162775,
+     "q": 2
+    }
+   ],
+   "X": [
+    {
+     "p": 162475,
+     "q": 2
+    },
+    {
+     "p": 162765,
+     "q": 1
+    },
+    {
+     "p": 162860,
+     "q": 1
+    }
+   ],
+   "tx": null,
+   "ob": "#pivo 1ªentrada pivo 1min, mud comportamento 1min, abert NY, 2ª ent pivo 1min.",
+   "en": 162852.5,
+   "sa": 162643.75,
+   "qt": 4
+  },
+  {
+   "id": "t1797435179702",
+   "dt": "2026-12-16",
+   "at": "WIN",
+   "ld": "V",
+   "hr": "",
+   "E": [
+    {
+     "p": 162990,
+     "q": 1
+    }
+   ],
+   "X": [
+    {
+     "p": 162880,
+     "q": 1
+    }
+   ],
+   "tx": 2.5,
+   "ob": "#618, retração 61,8 de uma perna de correção.",
+   "en": 162990,
+   "sa": 162880,
+   "qt": 1
+  },
+  {
+   "id": "t1797517373988",
+   "dt": "2026-12-17",
+   "at": "WIN",
+   "ld": "V",
+   "hr": "10:44",
+   "E": [
+    {
+     "p": 168340,
+     "q": 2
+    },
+    {
+     "p": 168160,
+     "q": 1
+    }
+   ],
+   "X": [
+    {
+     "p": 167910,
+     "q": 2
+    },
+    {
+     "p": 167755,
+     "q": 1
+    }
+   ],
+   "tx": null,
+   "ob": "#618 Retr 61,8 grafico 60min, shooting star 15min.",
+   "en": 168280,
+   "sa": 167858.33333333334,
+   "qt": 3
+  },
+  {
+   "id": "t1797519682279",
+   "dt": "2026-12-17",
+   "at": "WIN",
+   "ld": "C",
+   "hr": "11:38",
+   "E": [
+    {
+     "p": 167290,
+     "q": 1
+    }
+   ],
+   "X": [
+    {
+     "p": 168255,
+     "q": 1
+    }
+   ],
+   "tx": null,
+   "ob": "#618 retr 61,8 do ult fundo do dian ant ao topo do dia atual, média 15min.",
+   "en": 167290,
+   "sa": 168255,
+   "qt": 1
+  },
+  {
+   "id": "t1797608194066",
+   "dt": "2026-12-17",
+   "at": "WIN",
+   "ld": "V",
+   "hr": "11:02",
+   "E": [
+    {
+     "p": 167325,
+     "q": 2
+    }
+   ],
+   "X": [
+    {
+     "p": 167005,
+     "q": 1
+    },
+    {
+     "p": 167175,
+     "q": 1
+    }
+   ],
+   "tx": null,
+   "ob": "#618",
+   "en": 167325,
+   "sa": 167090,
+   "qt": 2
   }
  ],
  "cfg": {
@@ -5082,9 +5341,16 @@
   "2026-11-12": 0.05,
   "2026-11-30": 2.13,
   "2026-12-09": 1.47,
-  "2026-12-04": 6.78
+  "2026-12-04": 6.78,
+  "2026-12-14": 1.29,
+  "2026-12-02": 2.44,
+  "2026-12-16": 1.86
  },
  "del": [
   "t1796910785189"
- ]
+ ],
+ "lim": {
+  "loss": 200,
+  "gain": 150
+ }
 }
